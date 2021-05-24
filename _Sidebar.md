@@ -3,7 +3,7 @@
     * [[OpenGL|OpenGL]]
       * [[Vertex Array Objects|OpenGL#vertex-array-objects]]
       * [[Vertex Buffer Objects|OpenGL#vertex-buffer-objects]]
-      * [[Shader Programs|OpenGL#shader-programs]]
+      * [[Shaders Programs|OpenGL#shaders-programs]]
       * [[Frame Buffer Objects|OpenGL#frame-buffer-objects]]
     * [[GLFW|GLFW]]
       * [[Window|window]]

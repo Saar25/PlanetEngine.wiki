@@ -7,10 +7,8 @@ IVao
 WriteableVao  
 Vao  
 
-## Vertex Array Objects
-
 ## Vertex Buffer Objects
 
-## Shader Programs
+## Shaders Programs
 
 ## Frame Buffer Objects
