@@ -25,7 +25,13 @@ example: `bufferObject.allocate(BufferTarget.ELEMENT_ARRAY, 6, BufferUsage.STATI
 `void store(BufferTarget target, long offset, IntBuffer buffer)`  
 `void store(BufferTarget target, long offset, FloatBuffer buffer)`  
 
-example: `bufferObject.store(BufferTarget.ELEMENT_ARRAY, 0, new int[] {0, 1, 2, 0, 2, 3})`
+example: `bufferObject.store(BufferTarget.ELEMENT_ARRAY, 0, new int[] {0, 1, 2, 0, 2, 3})`  
+
+### Mapping data
+`ByteBuffer map(BufferTarget target, BufferAccess access)`  
+`void unmap(BufferTarget target)`  
+
+example: `bufferObject.map(BufferTarget.ELEMENT_ARRAY, BufferAccess.READ_ONLY)`  
 
 ### Binding
 `void bind(BufferTarget target)`  
@@ -35,6 +41,11 @@ example: `bufferObject.bind(BufferTarget.ELEMENT_ARRAY)`
 
 ### Deleting
 `void delete()`  
+
+### Inheritance
+`ReadonlyBufferObject` - Allows only read methods like binding  
+`WriteableBufferObject` - Allows allocating memory, storing byte data and buffer mapping, together with ReadonlyVbo methods  
+`IBufferObject` - Allows deleting the buffer object, together with WriteableBufferObject methods  
 
 ## Vertex Buffer Objects
 
@@ -65,6 +76,12 @@ example: `bufferObject.allocate(6)`
 `storeFloat(long offset, float[] buffer)`  
 `storeFloat(long offset, FloatBuffer buffer)`  
 
+### Mapping data
+`ByteBuffer map(BufferAccess access)`  
+`void unmap()`  
+
+example: `vbo.map(BufferAccess.READ_ONLY)`  
+
 ### Binding and Deleting
 `void bind()`  
 `void unbind()`  
@@ -72,8 +89,8 @@ example: `bufferObject.allocate(6)`
 
 ### Inheritance
 `ReadonlyVbo` - Allows only read methods like binding  
-`IVbo` - Allows deleting the vbo, together with ReadonlyVao methods  
-`WriteableVbo` - Allows allocating and storing byte data, together with IVbo methods  
+`WriteableVbo` - Allows allocating and storing byte data, together with ReadonlyVbo methods  
+`IVbo` - Allows deleting the vbo, together with WriteableVbo methods  
 
 ## Vertex Array Objects
 
@@ -85,7 +102,7 @@ classes are located under package `org.saar.lwjgl.opengl.objects.vaos`
 `Vao.create()` - create new Vao instance
 
 ### Loading Vbos
-`void loadVbo(IVbo buffer, Attribute... attributes)`  
+`void loadVbo(ReadonlyVbo vbo, Attribute... attributes)`  
 
 example:
 ```
@@ -106,8 +123,8 @@ vao.loadVbo(vbo, position, uvCoord, normal)
 
 ### Inheritance
 `ReadonlyVao` - Allows only read methods like binding and enabling attributes  
-`IVao` - Allows deleting the vao, together with ReadonlyVao methods  
-`WriteableVao` - Allows loading vbos, together with IVao methods  
+`WriteableVao` - Allows loading vbos, together with ReadonlyVao methods  
+`IVao` - Allows deleting the vao, together with WriteableVao methods  
 
 ## Shaders Programs
 
