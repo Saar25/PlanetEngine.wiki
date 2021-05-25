@@ -16,7 +16,10 @@ classes are located under package `org.saar.lwjgl.opengl.objects.buffers`
 ### Allocating memory
 `void allocate(BufferTarget target, long capacity, BufferUsage usage)`  
 
-example: `bufferObject.allocate(BufferTarget.ELEMENT_ARRAY, 6, BufferUsage.STATIC_DRAW)`
+example:
+```java
+bufferObject.allocate(BufferTarget.ELEMENT_ARRAY, 6, BufferUsage.STATIC_DRAW);
+```
 
 ### Storing data
 `void store(BufferTarget target, long offset, int[] buffer)`  
@@ -25,19 +28,28 @@ example: `bufferObject.allocate(BufferTarget.ELEMENT_ARRAY, 6, BufferUsage.STATI
 `void store(BufferTarget target, long offset, IntBuffer buffer)`  
 `void store(BufferTarget target, long offset, FloatBuffer buffer)`  
 
-example: `bufferObject.store(BufferTarget.ELEMENT_ARRAY, 0, new int[] {0, 1, 2, 0, 2, 3})`  
+example:
+```java
+bufferObject.store(BufferTarget.ELEMENT_ARRAY, 0, new int[] {0, 1, 2, 0, 2, 3});
+```
 
 ### Mapping data
 `ByteBuffer map(BufferTarget target, BufferAccess access)`  
 `void unmap(BufferTarget target)`  
 
-example: `bufferObject.map(BufferTarget.ELEMENT_ARRAY, BufferAccess.READ_ONLY)`  
+example:
+```java
+bufferObject.map(BufferTarget.ELEMENT_ARRAY, BufferAccess.READ_ONLY);
+```
 
 ### Binding
 `void bind(BufferTarget target)`  
 `void unbind(BufferTarget target)`  
 
-example: `bufferObject.bind(BufferTarget.ELEMENT_ARRAY)`
+example:
+```java
+bufferObject.bind(BufferTarget.ELEMENT_ARRAY);
+```
 
 ### Deleting
 `void delete()`  
@@ -60,14 +72,20 @@ classes are located under package `org.saar.lwjgl.opengl.objects.vbos`
 `new DataBuffer(VboUsage usage)` - create new data buffer instance  
 `new IndexBuffer(VboUsage usage)` - create new index buffer instance  
 
-example: `Vbo.create(VboTarget.ELEMENT_ARRAY, VboUsage.STATIC_DRAW)`  
+example:
+```java
+Vbo.create(VboTarget.ELEMENT_ARRAY, VboUsage.STATIC_DRAW);
+```
 
 ### Allocating memory
 `void allocate(long capacity)`  
 `void allocateInt(long capacity)`  
 `void allocateFloat(long capacity)`  
 
-example: `bufferObject.allocate(6)`
+example:
+```java
+vbo.allocate(6);
+```
 
 ### Storing data
 `store(long offset, ByteBuffer buffer)`  
@@ -76,11 +94,19 @@ example: `bufferObject.allocate(6)`
 `storeFloat(long offset, float[] buffer)`  
 `storeFloat(long offset, FloatBuffer buffer)`  
 
+example:
+```java
+vbo.storeInt(0, new int[] {0, 1, 2, 0, 2, 3});
+```
+
 ### Mapping data
 `ByteBuffer map(BufferAccess access)`  
 `void unmap()`  
 
-example: `vbo.map(BufferAccess.READ_ONLY)`  
+example:
+```java
+vbo.map(BufferAccess.READ_ONLY);
+```
 
 ### Binding and Deleting
 `void bind()`  
@@ -105,11 +131,11 @@ classes are located under package `org.saar.lwjgl.opengl.objects.vaos`
 `void loadVbo(ReadonlyVbo vbo, Attribute... attributes)`  
 
 example:
-```
+```java
 Attribute position = Attribute.of(0, 3, DataType.FLOAT, false);
 Attribute uvCoord  = Attribute.of(1, 2, DataType.FLOAT, false);
 Attribute normal   = Attribute.of(2, 3, DataType.FLOAT, false);
-vao.loadVbo(vbo, position, uvCoord, normal)
+vao.loadVbo(vbo, position, uvCoord, normal);
 ```
 
 ### Enabling and disabling Attributes
