@@ -11,7 +11,7 @@ classes are located under package `org.saar.lwjgl.opengl.objects.buffers`
 `BufferObject` is the wrapper class to opengl buffers that are usually created via `GL15.glGenBuffers()`  
 
 ### Creation
-`BufferObject.create()` - create new BufferObject instance
+`BufferObject.create()` - create new BufferObject instance  
 
 ### Allocating memory
 `void allocate(BufferTarget target, long capacity, BufferUsage usage)`  
@@ -40,7 +40,40 @@ example: `bufferObject.bind(BufferTarget.ELEMENT_ARRAY)`
 
 classes are located under package `org.saar.lwjgl.opengl.objects.vbos`  
 
-`Vbo` is a wrapper class to BufferObject that used for drawing vertices
+`Vbo` is a wrapper class to BufferObject that used for vertices  
+`DataBuffer` is a wrapper class to BufferObject that used for vertices data  
+`IndexBuffer` is a wrapper class to BufferObject that used for vertices indices  
+
+### Creation
+`Vbo.create(VboTarget target, VboUsage usage)` - create new Vbo instance  
+`new DataBuffer(VboUsage usage)` - create new data buffer instance  
+`new IndexBuffer(VboUsage usage)` - create new index buffer instance  
+
+example: `Vbo.create(VboTarget.ELEMENT_ARRAY, VboUsage.STATIC_DRAW)`  
+
+### Allocating memory
+`void allocate(long capacity)`  
+`void allocateInt(long capacity)`  
+`void allocateFloat(long capacity)`  
+
+example: `bufferObject.allocate(6)`
+
+### Storing data
+`store(long offset, ByteBuffer buffer)`  
+`storeInt(long offset, int[] buffer)`  
+`storeInt(long offset, IntBuffer buffer)`  
+`storeFloat(long offset, float[] buffer)`  
+`storeFloat(long offset, FloatBuffer buffer)`  
+
+### Binding and Deleting
+`void bind()`  
+`void unbind()`  
+`void delete()` 
+
+### Inheritance
+`ReadonlyVbo` - Allows only read methods like binding  
+`IVbo` - Allows deleting the vbo, together with ReadonlyVao methods  
+`WriteableVbo` - Allows allocating and storing byte data, together with IVbo methods  
 
 ## Vertex Array Objects
 
@@ -72,7 +105,6 @@ vao.loadVbo(vbo, position, uvCoord, normal)
 `void delete()`  
 
 ### Inheritance
-
 `ReadonlyVao` - Allows only read methods like binding and enabling attributes  
 `IVao` - Allows deleting the vao, together with ReadonlyVao methods  
 `WriteableVao` - Allows loading vbos, together with IVao methods  
