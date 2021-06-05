@@ -167,6 +167,25 @@ example:
 ShadersProgram program = ShadersProgram.create(
     Shader.createVertex("/vertex.glsl"),
     Shader.createFragment("/fragment.glsl"));
+```  
+
+Shader codes are loaded using a custom shader builder  
+using that builder some useful features can be implemented  
+like defining constant through java code, loading multiple shader sources together, and #include directive in glsl  
+
+example:
+```java
+Shader.createFragment(GlslVersion.V400,
+        ShaderCode.define("FXAA_REDUCE_MIN", (1.0 / 128.0).toString()),
+        ShaderCode.define("FXAA_REDUCE_MUL", (1.0 / 8.0).toString()),
+        ShaderCode.define("FXAA_SPAN_MAX", (8.0).toString()),
+        ShaderCode.loadSource("/shaders/postprocessing/fxaa.pass.glsl"))
+```  
+
+as well as `#include` inside glsl files
+```glsl
+#include "/shaders/common/light/light"
+#include "/shaders/common/transform/transform"
 ```
 
 ### Binding attributes
