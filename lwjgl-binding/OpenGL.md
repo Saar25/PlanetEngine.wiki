@@ -154,6 +154,44 @@ vao.loadVbo(vbo, position, uvCoord, normal);
 
 ## Shaders Programs
 
+classes are located under package `org.saar.lwjgl.opengl.shaders`  
+
+`ShadersProgram` is the wrapper class to opengl programs that are usually created via `GL20.glCreateProgram()`  
+
+### Creation
+`create(Shader vertexShader, Shader fragmentShader)`  
+`create(Shader... shaders)`
+
+example:  
+```java
+ShadersProgram program = ShadersProgram.create(
+    Shader.createVertex("/vertex.glsl"),
+    Shader.createFragment("/fragment.glsl"));
+```
+
+### Binding attributes
+`void bindAttribute(int location, String name)`  
+`void bindAttributes(String... names)`  
+
+example:
+```java
+program.bindAttributes("in_position", "in_colour");
+```
+
+### Binding fragment outputs
+`void bindFragmentOutput(int location, String name)`  
+`void bindFragmentOutputs(String... names)`  
+
+example:
+```java
+program.bindFragmentOutputs("f_colour");
+```
+
+### Binding and Deleting
+`void bind()`  
+`void unbind()`  
+`void delete()`  
+
 ## Frame Buffer Objects
 
 ## Textures
